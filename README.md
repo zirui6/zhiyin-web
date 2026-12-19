@@ -78,11 +78,11 @@ node tests/worker.test.mjs
 
 1. 安装 / 登录 Wrangler（项目已有 `wrangler.toml`）。
 2. 在 `只音网页版/` 执行 `wrangler deploy`（或你环境里的 `pnpm dlx wrangler deploy`）。
-3. 得到如 `https://zhiyin-web.<子域>.workers.dev` 的地址，验证 `GET /healthz` 返回 `ok: true`。
-4. 编辑 `config.js`：
+3. **绑定国内可访问域名（必读）**：Cloudflare 自动分配的 `*.workers.dev` 在中国大陆不可访问，平台也没有内置国内可直连域名。请先将已接入 Cloudflare 的域名加到该 Worker 的 Custom Domain（在 `wrangler.toml` 取消 `[[routes]]` 注释并填实际子域，如 `api.yourdomain.cn/*`，`custom_domain = true`），再执行 `wrangler deploy`；用 `GET https://api.yourdomain.cn/healthz` 验证 `ok: true`。
+4. 编辑 `config.js`（必须是上一步已绑定的国内域名，不是 `workers.dev`）：
 
 ```js
-window.ZHIYIN_CONFIG = { apiBase: "https://zhiyin-web.<子域>.workers.dev" };
+window.ZHIYIN_CONFIG = { apiBase: "https://api.yourdomain.cn" };
 ```
 
 5. 将 `index.html styles.css config.js assets/ js/` 发布到 GitHub Pages，或直接放到任何 HTTPS 静态托管。Worker 默认 `ALLOW_ORIGIN = "*"` 方便先跑通；生产可在 `wrangler.toml` 改为实际 Pages 来源，并用 `wrangler deploy` 重部署。
