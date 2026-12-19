@@ -78,11 +78,11 @@ node tests/worker.test.mjs
 
 1. 安装 / 登录 Wrangler（项目已有 `wrangler.toml`）。
 2. 在 `只音网页版/` 执行 `wrangler deploy`（或你环境里的 `pnpm dlx wrangler deploy`）。
-3. **绑定国内可访问域名（必读）**：Cloudflare 自动分配的 `*.workers.dev` 在中国大陆不可访问，平台也没有内置国内可直连域名。请先将已接入 Cloudflare 的域名加到该 Worker 的 Custom Domain（在 `wrangler.toml` 取消 `[[routes]]` 注释并填实际子域，如 `api.yourdomain.cn/*`，`custom_domain = true`），再执行 `wrangler deploy`；用 `GET https://api.yourdomain.cn/healthz` 验证 `ok: true`。
-4. 编辑 `config.js`（必须是上一步已绑定的国内域名，不是 `workers.dev`）：
+3. **已绑定并部署到国内自定义域名**：本项目的 Worker 已用 Wrangler 部署在账号内的 `ziruicloud.de5.net` 区域，线上地址为 **`https://zhiyin.ziruicloud.de5.net`**（`wrangler.toml` 中 `workers_dev = false`，仅走 `zhiyin.ziruicloud.de5.net` Custom Domain）。重新部署只需在该目录执行 `wrangler deploy`。
+4. `config.js` 已指向该国内域名：
 
 ```js
-window.ZHIYIN_CONFIG = { apiBase: "https://api.yourdomain.cn" };
+window.ZHIYIN_CONFIG = { apiBase: "https://zhiyin.ziruicloud.de5.net" };
 ```
 
 5. 将 `index.html styles.css config.js assets/ js/` 发布到 GitHub Pages，或直接放到任何 HTTPS 静态托管。Worker 默认 `ALLOW_ORIGIN = "*"` 方便先跑通；生产可在 `wrangler.toml` 改为实际 Pages 来源，并用 `wrangler deploy` 重部署。
@@ -106,6 +106,7 @@ window.ZHIYIN_CONFIG = { apiBase: "https://api.yourdomain.cn" };
 - `node --check`：全部 8 个 JS/MJS 模块语法通过。
 - `node tests/worker.test.mjs`：10/10 通过，包含真实上游搜索与三组推荐。
 - 实测 Chromium 159 无头渲染 `http://127.0.0.1:4173/`：首屏完成，Worker 已连接，三组在线曲目出现，无页面错误；`#/search?q=邓紫棋&provider=itunes` 实际返回 30 首并展示，Worker 解析约 0.6 秒。
+- 国内 Worker 实测：`GET https://zhiyin.ziruicloud.de5.net/healthz` 返回 `ok: true, version: 1.1.0`；搜索与推荐均能返回真实试听曲目。Cloudflare 共享出口 IP 偶尔被公共试听上游 `429` 限流时，Worker 自动使用由真实解析结果生成的只读快照（响应 `fromSnapshot: true`）兜底，不会让页面整块失效；上游恢复即实时解析。
 
 ## 隐私与版权
 

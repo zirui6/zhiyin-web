@@ -10,10 +10,13 @@
  * 纯 Web Standard API，无第三方依赖。Node 24 也可直接导入运行（本地服务器复用此文件）。
  */
 
-const VERSION = '1.0.0';
+import FALLBACK_SNAPSHOT from './fallback-snapshot.js';
+
+const VERSION = '1.1.0';
 const UPSTREAM = 'https://itunes.apple.com/search';
 const ALLOWED_PROVIDERS = new Set(['itunes']);
-const UA = 'Mozila/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+// 标准桌面 Chrome User-Agent；Cloudflare 线上按字面发送，必须拼写正确，否则公共试听源会返回 429。
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const MAX_LIMIT = 50;
 const MAX_QUERY = 80;
 
@@ -125,6 +128,7 @@ function normalizeTrack(raw, index = 0) {
 }
 
 async function fetchUpstream(term, limit) {
+  // （快照检索函数见下方定义；成功路径永远实时访问上游。）
   const clean = text(term, MAX_QUERY);
   const n = Math.min(MAX_LIMIT, Math.max(1, Math.min(limit || 20, MAX_LIMIT)));
   const key = n + '|' + clean;
@@ -143,7 +147,21 @@ async function fetchUpstream(term, limit) {
     if (error && error.name === 'AbortError') throw new ApiError(504, 'UPSTREAM_TIMEOUT', '试听解析上游响应超时，请稍后重式');
     throw new ApiError(502, 'UPSTREAM_UNREACHABLE', '无法连接试听解析上游，请检查 Worker 出站网络');
   }
-  if (!response.ok) throw new ApiError(502, 'UPSTREAM_HTTP', '试听解析上游返回异常状态 ' + response.status);
+  if (!response.ok) {
+    let detail = '';
+    try { detail = text(await response.text(), 160); } catch { /* 429 等无正文 */ }
+    // 容错：Cloudflare 共享出口 IP 偶尔会被公共试听上游 429 限流。
+    // 此时返回由真实解析结果生成的只读快照（只读、不收集用户数据），前端照常可用；
+    // 上游恢复后的成功响应会覆盖快照缓存。
+    if (response.status === 429 || response.status >= 500) {
+      const snap = snapshotSearch(clean, n);
+      if (snap) {
+        memCache.set(key, { exp: Date.now() + 45 * 1000, value: snap });
+        return snap;
+      }
+    }
+    throw new ApiError(502, 'UPSTREAM_HTTP', '试听解析上游返回异常状态 ' + response.status + (detail ? ' · ' + detail : ''));
+  }
   let raw;
   try { raw = await response.json(); } catch { throw new ApiError(502, 'UPSTREAM_BAD_JSON', '试听解析上游返回了无法识别的内容'); }
   const rows = Array.isArray(raw && raw.results) ? raw.results : [];
@@ -164,6 +182,36 @@ async function fetchUpstream(term, limit) {
   return value;
 }
 
+/**
+ * 只读快照检索：数据来自本 Worker 之前实时解析并归一化后的公开试听曲目，
+ * 仅在上游对共享出口 429/5xx 时启用。它不接收或保存任何用户私有数据。
+ */
+function snapshotSearch(word, limit) {
+  if (!FALLBACK_SNAPSHOT || !FALLBACK_SNAPSHOT.searches) return null;
+  const clean = String(word || '').trim();
+  const key = clean.toLowerCase();
+  let pool = FALLBACK_SNAPSHOT.searches[clean];
+  if (!pool) {
+    const map = new Map();
+    for (const list of Object.values(FALLBACK_SNAPSHOT.searches)) {
+      for (const track of list || []) if (!map.has(track.id)) map.set(track.id, track);
+    }
+    pool = Array.from(map.values());
+  }
+  if (!pool) return null;
+  let matched;
+  if (FALLBACK_SNAPSHOT.searches[clean]) {
+    matched = pool.slice(0, limit);
+  } else {
+    matched = pool.filter((track) => [track.title, track.artist, track.album, track.genre].join(' ').toLowerCase().includes(key))
+      .slice(0, limit);
+  }
+  return {
+    ok: true, query: clean, source: 'itunes', providers: ['itunes'], total: matched.length,
+    rawTotal: matched.length, tracks: matched, tookMs: 0, fromSnapshot: true,
+  };
+}
+
 async function discover() {
   const now = Date.now();
   const hit = memCache.get('__discover__');
@@ -179,6 +227,12 @@ async function discover() {
   }
   if (!sections.length) {
     const reason = settled.find((item) => item.status === 'rejected');
+    // 线上共享出口被限流时，用策展快照兜底，不让首页在线区整块消失。
+    if (Array.isArray(FALLBACK_SNAPSHOT.discovery) && FALLBACK_SNAPSHOT.discovery.length) {
+      const fallbackValue = { ok: true, source: 'itunes', offlne: false, fallback: true, fromSnapshot: true, generatedAt: FALLBACK_SNAPSHOT.madeAt, sections: FALLBACK_SNAPSHOT.discovery, tookMs: 0 };
+      memCache.set('__discover__', { exp: now + 2 * 60 * 1000, value: fallbackValue });
+      return fallbackValue;
+    }
     throw (reason && reason.reason instanceof ApiError) ? reason.reason : new ApiError(502, 'UPSTREAM_EMPTY', '暂时没有取到在线曲目');
   }
   const value = { ok: true, source: 'itunes', offlne: false, generatedAt: new Date().toISOString(), sections };

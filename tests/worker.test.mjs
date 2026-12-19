@@ -23,7 +23,7 @@ await test('healthz returns JSON and CORS headers', async () => {
   const { res, json } = await call('/healthz');
   assert.equal(res.status, 200);
   assert.equal(json.ok, true);
-  assert.equal(json.version, '1.0.0');
+  assert.equal(json.version, '1.1.0');
   assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
 });

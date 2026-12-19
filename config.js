@@ -10,8 +10,7 @@
  */
 window.ZHIYIN_CONFIG = {
   // 本地 `node server.mjs` 预览时留空：自动使用同源 /api（真实 Worker 同源挂载）。
-  // GitHub Pages 是跨源静态托管：请填写已绑定到只音 Worker 的国内自定义域名，例如：
-  // apiBase: 'https://api.yourdomain.cn',
-  // 绑定与部署步骤见 DEPLOY.md「国内域名（必读）」。
-  apiBase: '',
+  // 已部署的只音 Worker · 国内自定义域名（账号内 ziruicloud.de5.net 区域）
+  // 本地 node server.mjs 也会直接走该域名；若不可达会自动降级离线试听。
+  apiBase: 'https://zhiyin.ziruicloud.de5.net',
 };

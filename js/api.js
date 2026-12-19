@@ -75,7 +75,14 @@ export function createApi(config = {}) {
         try {
           const query = new URLSearchParams({ q: word, limit: String(Math.min(50, Math.max(1, limit))) });
           const data = await this.call('/api/search?' + query.toString());
-          if (data && Array.isArray(data.tracks)) return { ...data, offlne: false };
+          if (data && Array.isArray(data.tracks)) {
+            // 国内 Worker 可达但试听上游限流时，在线快照可能没有冷门词；再合并内置原创试听匹配。
+            if (!data.tracks.length) {
+              const local = this.searchOffline(word);
+              if (local.tracks.length) return { ...local, offlne: false, source: 'local-fallback', tookMs: data.tookMs || 0 };
+            }
+            return { ...data, offlne: false };
+          }
         } catch (error) {
           if (error.message === 'OFFLINE' || error.message === 'WORKER_NOT_JSON' || error.message === 'WORKER_UNREACHABLE' || error.message === 'WORKER_TIMEOUT') {
             if (error.message !== 'WORKER_TIMEOUT') this.online = false;

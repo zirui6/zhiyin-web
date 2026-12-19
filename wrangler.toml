@@ -1,20 +1,19 @@
 name = "zhiyin-web"
 main = "worker/worker.js"
 compatibility_date = "2024-11-01"
+workers_dev = false
 
 # API-only Worker：前端静态页面由 GitHub Pages 托管。
 # 若希望 Worker 同时直接访问前端，在 Dashboard 或这里追加 [assets] 指向 "./"。
 [vars]
 ALLOW_ORIGIN = "*"
 
-# 国内域名（必读）
-# Cloudflare 自动分配的 *.workers.dev 在中国大陆不可访问；平台没有内置的国内可直连域名。
-# 请先将一个已接入 Cloudflare 的域名加入 Workers → Settings → Triggers → Custom Domains，
-# 再把下面示例替换为实际子域并取消注释。部署后把同一地址填入 config.js 的 apiBase。
-#
-# [[routes]]
-# pattern = "api.yourdomain.cn/*"
-# custom_domain = true
+# 国内自定义域名：使用账号内已接入 Cloudflare 的 ziruicloud.de5.net 区域。
+# 关闭默认 workers.dev，仅通过以下自定义域名提供解析 API。
+[[routes]]
+pattern = "zhiyin.ziruicloud.de5.net"
+custom_domain = true
+zone_name = "ziruicloud.de5.net"
 
 [observability]
 enabled = true

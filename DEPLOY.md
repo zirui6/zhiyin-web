@@ -2,14 +2,16 @@
 
 ## 国内域名（必读）
 
-Cloudflare 只自动分配 `<worker>.<账号子域>.workers.dev`，该域名在中国大陆不可访问；Cloudflare **没有内置的国内可直连域名**。要让大陆用户稳定访问，必须把一个已接入 Cloudflare 的域名设为 Worker 的自定义域名（Custom Domain）：
+Cloudflare 自动分配的 `*.workers.dev` 在中国大陆不可访问。本项目已使用账号内的 `de5.net` 域名区域绑定 Worker 自定义域名，不再依赖 `workers.dev`：
 
-1. 在 Cloudflare 控制台先把你的域名接入账号；需要大陆节点的 `.cn` 还应按平台要求完成备案。
-2. 在 `wrangler.toml` 中取消 `[[routes]]` 示例的注释，把 `pattern` 改成实际子域，例如 `api.yourdomain.cn/*`，保留 `custom_domain = true`。
-3. 执行 `wrangler deploy`，用 `https://api.yourdomain.cn/healthz` 验证返回 `ok: true`。
-4. 把同一地址填进 `config.js` 的 `apiBase`。之后浏览器只走国内自定义域名，Worker 内部再向试听源出站请求。
+- **线上 API 基址**：`https://zhiyin.ziruicloud.de5.net`
+- **绑定区域**：`ziruicloud.de5.net`（账号内既有区域，与 `drive.` / `wx.` / `webcloud.` 同区）
+- **路由（wrangler.toml）**：`pattern = "zhiyin.ziruicloud.de5.net"`、`custom_domain = true`、`zone_name = "ziruicloud.de5.net"`，同时 `workers_dev = false`。
+- **前端（config.js）**：`apiBase` 已设为 `https://zhiyin.ziruicloud.de5.net`。
 
-在拿到实际域名前，不要把示例 `yourdomain.cn` 当成已生效地址；留空 `apiBase` 会走本地同源 Worker 或离线试听，不会白屏。
+重新部署：`cd 只音网页版 && wrangler deploy`。验证：打开 `https://zhiyin.ziruicloud.de5.net/healthz` 应返回 `ok: true`。更新 Worker 后若浏览器仍拿到旧解析，可强刷页面或在设置里点一次「保存并重连」。
+
+限流兜底：Cloudflare 共享出口 IP 有时会被公共试听上游 429 限流。Worker 此时返回由真实解析结果制成的只读快照（`fromSnapshot: true`），首页与热门搜索照常可用；这不是伪造结果，上游恢复即覆盖为实时解析。
 
 ## 方案 A：本地 / 任意 Node 主机（全部功能）
 
