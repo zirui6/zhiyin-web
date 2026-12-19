@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a3d"/><stop offset=".52" stop-color="#263c82"/><stop offset="1" stop-color="#a563b1"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#73e6ff"/><stop offset="1" stop-color="#b47aff"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f0a1ff"/><stop offset=".45" stop-color="#c079ff" stop-opacity=".45"/><stop offset="1" stop-color="#658dff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="448" cy="130" r="176" fill="url(#halo)"/>
+  <circle cx="448" cy="130" r="56" fill="#ffbbeb" opacity=".92"/>
+  <circle cx="448" cy="130" r="42" fill="#191c4f" opacity=".88"/>
+  <g fill="none" stroke="url(#neon)" stroke-width="2" opacity=".5">
+    <path d="M-20 333 H620"/><path d="M-20 360 H620"/><path d="M-20 391 H620" stroke-dasharray="2 11"/>
+  </g>
+  <g fill="#0c1738" opacity=".72">
+    <rect x="45" y="190" width="52" height="206" rx="3"/><rect x="113" y="263" width="38" height="133" rx="2"/><rect x="502" y="244" width="46" height="165" rx="3"/>
+  </g>
+  <g fill="#70e3ff" opacity=".7">
+    <rect x="57" y="212" width="5" height="9" rx="1"/><rect x="70" y="234" width="5" height="9" rx="1"/><rect x="83" y="212" width="5" height="9" rx="1"/><rect x="69" y="288" width="5" height="9" rx="1"/><rect x="57" y="326" width="5" height="9" rx="1"/><rect x="516" y="270" width="4" height="8"/><rect x="533" y="302" width="4" height="8"/>
+  </g>
+  <path d="M0 462 Q160 406 318 450 T600 431 V600 H0Z" fill="#131d46"/>
+  <path d="M0 484 Q160 430 330 475 T600 452" fill="none" stroke="#9db7ff" stroke-width="3" opacity=".56"/>
+  <path d="M353 264 L600 231 V585 H-20 V450Z" fill="#0d173b" opacity=".77"/>
+  <path d="M338 298 L600 265 M322 342 L600 306 M306 393 L600 354 M286 463 L600 406" fill="none" stroke="#86d8ff" stroke-width="7" opacity=".88"/>
+  <path d="M119 540h365l32 36H71z" fill="#ffc5e6" opacity=".9"/>
+  <path d="M157 539h190l18 22H136z" fill="#fff0f8" opacity=".9"/>
+  <g fill="#ffcfeb"><circle cx="97" cy="560" r="7"/><circle cx="504" cy="560" r="7"/></g>
+  <text x="48" y="102" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#fff" opacity=".72">ZHIYIN · NITE TRAIN</text>
+</svg>

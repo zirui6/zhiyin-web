@@ -1,0 +1,11 @@
+name = "zhiyin-web"
+main = "worker/worker.js"
+compatibility_date = "2024-11-01"
+
+# API-only Worker：前端静态页面由 GitHub Pages 托管。
+# 若希望 Worker 同时直接访问前端，在 Dashboard 或这里追加 [assets] 指向 "./"。
+[vars]
+ALLOW_ORIGIN = "*"
+
+[observability]
+enabled = true

@@ -1,0 +1,15 @@
+{
+  "name": "zhiyin-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "只音网页版 · 桌面优先的音乐房，Cloudflare Worker 负责在线试听解析",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node tests/worker.test.mjs",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy"
+  }
+}

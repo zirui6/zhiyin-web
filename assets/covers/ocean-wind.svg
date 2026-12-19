@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd9f6"/><stop offset=".56" stop-color="#e6f8fb"/><stop offset="1" stop-color="#fff1d3"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3ca6df"/><stop offset=".52" stop-color="#2282c0"/><stop offset="1" stop-color="#13528d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fffde6"/><stop offset=".3" stop-color="#fff6bd" stop-opacity=".65"/><stop offset="1" stop-color="#fff6bd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="385" cy="212" r="175" fill="url(#glow)"/>
+  <circle cx="385" cy="212" r="69" fill="#fffbe6"/>
+  <g fill="#fff" opacity=".79">
+    <path d="M150 294q22-31 50-12 16-29 48-9 27-3 32 20H150z"/><path d="M87 351q18-22 39-7 15-14 33 2 18-1 22 13H87z" opacity=".75"/>
+  </g>
+  <path d="M0 355 Q120 325 250 350 T600 340 V600 H0Z" fill="url(#sea)"/>
+  <g fill="none" stroke="#d7f5ff" stroke-linecap="round">
+    <path d="M35 380 Q145 352 263 381 T525 375 T605 369" stroke-width="5" opacity=".72"/>
+    <path d="M-10 414 Q135 385 277 416 T546 406 T620 402" stroke-width="3" opacity=".55"/>
+    <path d="M108 391h74M325 386h61M370 395h117" stroke="#fffbdc" stroke-width="7" opacity=".65"/>
+    <path d="M32 454 Q190 426 320 453 T580 449" stroke-width="2" opacity=".44"/>
+    <path d="M144 499 Q240 477 339 499 T567 495" stroke-width="3" opacity=".31"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".72">
+    <path d="M369 132q14-18 33-6 20-17 36 3"/><path d="M186 172q12-13 26-3 15-12 27 2" opacity=".75"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".64">
+    <path d="M79 328q29-14 54 4 16-16 42-6"/><path d="M429 304q22-14 46-2 14-10 30-2"/>
+  </g>
+  <text x="48" y="559" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#fff" opacity=".8">ZHIYIN · OCEAN WIND</text>
+</svg>

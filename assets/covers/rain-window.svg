@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9d8dc"/><stop offset=".46" stop-color="#6fa9b5"/><stop offset="1" stop-color="#315d77"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8fbff" stop-opacity=".62"/><stop offset=".54" stop-color="#aadbe9" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0bd" stop-opacity=".94"/><stop offset=".4" stop-color="#ffe6a0" stop-opacity=".39"/><stop offset="1" stop-color="#ffe6a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="424" cy="374" r="192" fill="url(#lamp)"/>
+  <g fill="#1d4c60" opacity=".52">
+    <path d="M0 456 Q118 393 227 445 T459 437 T600 423 V600 H0Z"/>
+    <path d="M0 484 Q118 438 233 486 T476 472 T600 458 V600 H0Z" opacity=".65"/>
+  </g>
+  <rect x="61" y="53" width="478" height="494" rx="11" fill="url(#glass)" stroke="#f2fdff" stroke-opacity=".59" stroke-width="4"/>
+  <g stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none">
+    <path d="M300 55 V545 M63 300 H537"/>
+  </g>
+  <g fill="#effcff" opacity=".72">
+    <path d="M118 117q-9 19 0 30 11 1 10-11-3 5-8-3 2-10-2-16z"/><path d="M222 178q-8 16 0 25 10 1 8-10-2 5-7-2 2-8-1-13z"/><path d="M392 108q-9 18 0 28 10 1 9-11-3 6-8-2 2-9-1-15z"/><path d="M469 406q-8 16 0 25 9 1 8-10-2 5-7-2 2-8-1-13z"/>
+    <path d="M158 362q-7 14 0 22 8 1 7-9-2 5-6-2 1-7-1-11z"/><path d="M352 469q-7 14 0 22 8 1 7-9-2 5-6-2 1-7-1-11z"/>
+  </g>
+  <g stroke="#e4fbff" stroke-opacity=".47" stroke-width="2" stroke-linecap="round">
+    <path d="M91 86L67 160M149 72L117 181M191 101L174 161M346 62L318 151M403 81L373 184M483 70L462 150M506 137L474 242M229 342L207 416M301 371L279 450M430 300L398 403M113 310L93 377M179 461L161 529M271 464L256 521M414 444L396 514M505 438L484 520M93 385L66 470M477 218L461 272"/>
+  </g>
+  <text x="48" y="580" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#fff" opacity=".72">ZHIYIN · RAIN WINDOW</text>
+</svg>

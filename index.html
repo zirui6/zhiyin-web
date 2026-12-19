@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1f5">
+  <meta name="description" content="只音网页版 · 一间安静、有品位的桌面音乐房。搜索试听曲库、歌单广场、歌手广场、收藏、本地音乐与滚动歌词。">
+  <title>只音 · 听见，只属于你的声音</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot" aria-live="polite">
+    <div class="boot-mark">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="boot-word">只音</div>
+    <div class="boot-sub">正在调入你的声音房间…</div>
+  </div>
+  <div id="app" class="app" aria-live="polite"></div>
+  <div id="toasts" class="toast-stack" aria-live="assertive"></div>
+  <audio id="audio" preload="metadata"></audio>
+  <noscript>
+    <div class="noscript">只音网页版需要启用 JavaScript 才能播放。请启用后刷新页面。</div>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

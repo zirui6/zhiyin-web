@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6c7"/><stop offset=".48" stop-color="#f7c19a"/><stop offset="1" stop-color="#e68d76"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".64" cy=".31" r=".5">
+      <stop offset="0" stop-color="#fffdf2"/><stop offset=".35" stop-color="#ffeab6"/><stop offset="1" stop-color="#ffd993" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d8e9"/><stop offset="1" stop-color="#6699ba"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="382" cy="184" r="185" fill="url(#sun)"/>
+  <circle cx="382" cy="184" r="77" fill="#fff9e5" opacity=".94"/>
+  <path d="M0 385 Q150 348 300 383 T600 360 V600 H0Z" fill="url(#sea)" opacity=".82"/>
+  <path d="M0 411 Q180 380 330 416 T600 403" fill="none" stroke="#fff7dd" stroke-width="3" opacity=".63"/>
+  <path d="M0 430 Q160 411 300 438 T600 431" fill="none" stroke="#fff7dd" stroke-width="2" opacity=".34"/>
+  <g fill="#214d6d" opacity=".86">
+    <path d="M73 361h13l30 22h-76l25-19h8z"/><path d="M157 388h8l19 13h-46l15-11h4z" opacity=".55"/>
+  </g>
+  <g stroke="#345d76" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6">
+    <path d="M58 276q12-12 24 0M66 268q8-10 20-3"/><path d="M202 161q10-9 20 0M210 153q8-9 16-3"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2" opacity=".52">
+    <circle cx="94" cy="98" r="85"/><circle cx="94" cy="98" r="115" stroke-dasharray="4 11"/>
+  </g>
+  <text x="48" y="520" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="5" fill="#fff" opacity=".72">ZHIYIN · MORNING SESSION</text>
+</svg>
